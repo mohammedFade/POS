@@ -1,0 +1,9 @@
+Bundled assets
+
+Chart.js v4.4.7
+Source: https://github.com/chartjs/Chart.js
+License: MIT
+
+Cairo font
+Source: https://fonts.google.com/specimen/Cairo
+License: SIL Open Font License 1.1

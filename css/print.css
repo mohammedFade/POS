@@ -1,0 +1,17 @@
+@page{size:A4;margin:16mm}
+@media print{
+  :root{color-scheme:light;--text:#111;--muted:#555}
+  body{background:#fff!important;color:#111!important;font-family:Tahoma,Arial,sans-serif!important;font-size:11pt}
+  .ambient,.sidebar,.topbar,.app-footer,.page-head .toolbar,.no-print,.toast-region,.modal-backdrop{display:none!important}
+  .app-shell{display:block;padding:0}
+  .main-content,.view-root{display:block;padding:0}
+  .glass,.panel{background:#fff!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  .panel{padding:0;margin:0 0 14px}
+  table{min-width:0;border-collapse:collapse;width:100%}
+  th,td{border:1px solid #bbb;padding:7px 8px;font-size:9pt;color:#111;white-space:normal}
+  th{background:#f0f0f0!important}
+  .invoice-print{display:block!important}
+  .screen-only{display:none!important}
+  .report-kpis>div{border:1px solid #ccc}
+  .chart-wrap{height:180px}
+}

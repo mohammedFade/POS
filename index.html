@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6755d9">
+  <meta name="description" content="نظام إدارة المخزون ونقطة البيع يعمل دون اتصال">
+  <title>رِفد | إدارة المتجر</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <section id="login-screen" class="login-screen hidden" aria-labelledby="login-title">
+    <form id="login-form" class="glass login-card">
+      <div class="brand-mark">ر</div>
+      <p class="eyebrow">إدارة المتجر</p>
+      <h1 id="login-title">مرحباً بعودتك</h1>
+      <p class="muted">سجّل الدخول لمتابعة العمل</p>
+      <label>اسم المستخدم<input name="username" autocomplete="username" required></label>
+      <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button class="button primary full" type="submit">تسجيل الدخول</button>
+      <p class="hint">بيانات التجربة: admin / admin123 — sales / sales123</p>
+    </form>
+  </section>
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar glass" id="sidebar">
+      <a class="brand" href="#" aria-label="رفد - الرئيسية"><span class="brand-mark">ر</span><span class="brand-name">رِفد<small>إدارة المتجر</small></span></a>
+      <nav id="main-nav" aria-label="القائمة الرئيسية">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>الرئيسية</button>
+        <button class="nav-link" data-view="pos"><span class="nav-icon">▣</span>نقطة البيع</button>
+        <button class="nav-link" data-view="products"><span class="nav-icon">▦</span>المنتجات والمخزون</button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">▤</span>التقارير</button>
+        <button class="nav-link admin-only" data-view="expenses"><span class="nav-icon">↗</span>المصروفات</button>
+        <button class="nav-link admin-only" data-view="settings"><span class="nav-icon">⚙</span>الإعدادات</button>
+        <button class="nav-link admin-only" data-view="users"><span class="nav-icon">♙</span>المستخدمون</button>
+        <button class="nav-link admin-only" data-view="audit"><span class="nav-icon">◷</span>سجل العمليات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="status-dot"></span><span><b id="connection-label">متصل</b><small>العمل دون إنترنت جاهز</small></span></div>
+        <button id="logout-btn" class="nav-link logout-btn"><span class="nav-icon">⇥</span>تسجيل الخروج</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar glass">
+        <button id="mobile-menu" class="icon-button mobile-menu" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumb"><span id="page-title">الرئيسية</span><small id="today-label"></small></div>
+        <div class="top-actions">
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" placeholder="ابحث عن منتج أو باركود..." aria-label="بحث عام"></label>
+          <button id="stock-alert-btn" class="icon-button alert-button" aria-label="تنبيهات المخزون">♧<span id="stock-alert-count" class="badge hidden">0</span></button>
+          <label class="currency-select"><span class="sr-only">عملة العرض</span><select id="display-currency" aria-label="عملة العرض"></select></label>
+          <button id="theme-toggle" class="icon-button" aria-label="تبديل المظهر">☼</button>
+          <div class="user-chip"><span class="avatar" id="user-avatar">م</span><span id="user-label">مدير النظام<small id="role-label">مدير النظام</small></span></div>
+          <button id="install-btn" class="button small install-btn hidden">تثبيت التطبيق</button>
+        </div>
+      </header>
+      <section id="view-root" class="view-root" tabindex="-1"></section>
+      <footer class="app-footer"><span>رِفد لإدارة المتاجر</span><span>تُحفظ بياناتك على هذا الجهاز</span></footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <script src="libs/chart.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
