@@ -2,7 +2,7 @@ import { get, put } from './db.js';
 import { DEFAULT_CURRENCIES } from './currency.js';
 export const DEFAULT_SETTINGS = {
   currencies: DEFAULT_CURRENCIES,
-  store: { name: 'متجر رِفد', phone: '', address: '' },
+  store: { name: 'متجر فادي', phone: '', address: '' },
   maxDiscount: { admin: 100, sales: 10 }
 };
 export async function getSettings() {
@@ -28,6 +28,7 @@ export async function getSettings() {
   base.enabled = true;
   const store = saved.store && typeof saved.store === 'object' ? saved.store : {};
   const maxDiscount = saved.maxDiscount && typeof saved.maxDiscount === 'object' ? saved.maxDiscount : {};
+  const savedStoreName = typeof store.name === 'string' ? store.name.trim() : '';
   const percentage = (value, fallback) => Number.isFinite(Number(value)) ? Math.min(100, Math.max(0, Number(value))) : fallback;
   const image = value => typeof value === 'string' && value.startsWith('data:image/jpeg;base64,') ? value : '';
   return {
@@ -35,7 +36,7 @@ export async function getSettings() {
     ...saved,
     currencies,
     store: {
-      name: typeof store.name === 'string' && store.name.trim() ? store.name.trim() : defaults.store.name,
+      name: !savedStoreName || savedStoreName === 'متجر رِفد' ? defaults.store.name : savedStoreName,
       phone: typeof store.phone === 'string' ? store.phone : '',
       address: typeof store.address === 'string' ? store.address : '',
       logoDataUrl: image(store.logoDataUrl)

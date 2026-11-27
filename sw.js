@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refd-pos-v10';
+const CACHE_NAME = 'fadi-pos-v12';
 const CORE_ASSETS = [
   './', './index.html', './manifest.json', './css/style.css', './css/enhancements.css', './css/print.css', './assets/fonts/cairo-arabic.ttf',
   './js/app.js', './js/modules/db.js', './js/modules/state.js', './js/modules/currency.js',

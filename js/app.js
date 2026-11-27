@@ -987,7 +987,7 @@ async function handleSubmit(event) {
     if (getState().user.role !== 'admin') { toast('تعديل بيانات المنشأة متاح لمدير النظام فقط.', 'error'); return; }
     const form = new FormData(event.target);
     const logoDataUrl = await compressImageFile(form.get('logo'), 512) || settings.store.logoDataUrl || '';
-    settings.store = { name: String(form.get('name')).trim() || 'متجر رِفد', phone: String(form.get('phone') || '').trim(), address: String(form.get('address') || '').trim(), logoDataUrl };
+    settings.store = { name: String(form.get('name')).trim() || 'متجر فادي', phone: String(form.get('phone') || '').trim(), address: String(form.get('address') || '').trim(), logoDataUrl };
     await saveSettings(settings);
     await recordAudit(getState().user, 'تعديل بيانات المنشأة');
     toast('تم حفظ بيانات المنشأة.');
@@ -1039,34 +1039,64 @@ async function seedDemo() {
   if (getState().user.role !== 'admin') throw new Error('تحميل البيانات التجريبية متاح لمدير النظام فقط.');
   const existing = await all('products');
   if (existing.length) throw new Error('توجد منتجات بالفعل. امسح بيانات المتجر أولاً قبل تحميل الديمو لتجنب خلطها ببياناتك.');
-  const categories = ['مشروبات', 'أغذية', 'منزلية', 'عناية شخصية', 'قرطاسية', 'إلكترونيات'];
-  const names = ['مياه معدنية','عصير برتقال','قهوة عربية','شاي أخضر','سكر أبيض','أرز بسمتي','زيت نباتي','مكرونة','بسكويت','شوكولاتة','صابون يد','شامبو','معجون أسنان','مناديل ورقية','منظف أرضيات','كوب زجاجي','طبق سيراميك','مصباح LED','سلك شاحن','سماعة سلكية','دفتر ملاحظات','قلم حبر','مقص مكتبي','بطارية AA','كيس قمامة','كريم مرطب','فرشاة شعر','حافظة طعام','كوب حراري','شاحن هاتف'];
-  const emoji = ['💧','🧃','☕','🍵','🍚','🍝','🍪','🍫','🧼','🧴','🪥','🧻','🧽','🥛','🍽️','💡','🔌','🎧','📓','🖊️'];
-  const demoProducts = names.map((name, index) => {
-    const variants = index === 18 ? [{ name: 'أسود', barcode: '6290000000018-B', stock: 20 }, { name: 'أبيض', barcode: '6290000000018-W', stock: 18 }] : [];
+  const categories = ['الألواح الشمسية', 'العاكسات', 'البطاريات', 'منظمات الشحن', 'الكابلات والتوصيلات', 'ملحقات الطاقة'];
+  const demoProducts = [
+    ['لوح شمسي أحادي 550 واط', 520, 420, 'الألواح الشمسية', '☀️', 'قطعة'],
+    ['لوح شمسي أحادي 450 واط', 435, 350, 'الألواح الشمسية', '☀️', 'قطعة'],
+    ['لوح شمسي 200 واط', 220, 170, 'الألواح الشمسية', '☀️', 'قطعة'],
+    ['عاكس هجين 5 كيلوواط', 2650, 2100, 'العاكسات', '⚡', 'قطعة'],
+    ['عاكس هجين 3 كيلوواط', 1750, 1400, 'العاكسات', '⚡', 'قطعة'],
+    ['عاكس خارج الشبكة 1 كيلوواط', 550, 420, 'العاكسات', '⚡', 'قطعة'],
+    ['بطارية ليثيوم 5.12 كيلوواط ساعي', 5800, 4700, 'البطاريات', '🔋', 'قطعة'],
+    ['بطارية ليثيوم 2.56 كيلوواط ساعي', 3150, 2500, 'البطاريات', '🔋', 'قطعة'],
+    ['بطارية جل 200 أمبير', 1380, 1100, 'البطاريات', '🔋', 'قطعة'],
+    ['بطارية جل 100 أمبير', 830, 650, 'البطاريات', '🔋', 'قطعة'],
+    ['منظم شحن MPPT 60 أمبير', 475, 360, 'منظمات الشحن', '⚙️', 'قطعة'],
+    ['منظم شحن MPPT 40 أمبير', 335, 250, 'منظمات الشحن', '⚙️', 'قطعة'],
+    ['منظم شحن PWM 30 أمبير', 85, 60, 'منظمات الشحن', '⚙️', 'قطعة'],
+    ['كابل شمسي 6 مم²', 5, 3.5, 'الكابلات والتوصيلات', '🔌', 'متر'],
+    ['كابل شمسي 4 مم²', 3.75, 2.5, 'الكابلات والتوصيلات', '🔌', 'متر'],
+    ['قاطع تيار مستمر 32 أمبير', 50, 35, 'ملحقات الطاقة', '🔧', 'قطعة'],
+    ['قاطع تيار مستمر 63 أمبير', 78, 55, 'ملحقات الطاقة', '🔧', 'قطعة'],
+    ['قاطع تيار متردد 32 أمبير', 45, 30, 'ملحقات الطاقة', '🔧', 'قطعة'],
+    ['موصل MC4 (زوج)', 12, 8, 'الكابلات والتوصيلات', '🔌', 'زوج'],
+    ['موصل شمسي فرعي Y', 28, 18, 'الكابلات والتوصيلات', '🔌', 'قطعة'],
+    ['هيكل تثبيت لوح شمسي', 100, 70, 'ملحقات الطاقة', '🛠️', 'قطعة'],
+    ['قضيب تأريض نحاسي', 65, 45, 'ملحقات الطاقة', '🔩', 'قطعة'],
+    ['كابل تأريض', 8, 5, 'الكابلات والتوصيلات', '🔌', 'متر'],
+    ['صندوق تجميع تيار مستمر', 250, 180, 'ملحقات الطاقة', '📦', 'قطعة'],
+    ['مفتاح عزل تيار مستمر', 95, 70, 'ملحقات الطاقة', '🔧', 'قطعة'],
+    ['مانع صواعق تيار مستمر', 90, 65, 'ملحقات الطاقة', '⚡', 'قطعة'],
+    ['شاحن بطارية ذكي', 380, 290, 'البطاريات', '🔋', 'قطعة'],
+    ['مراقب نظام شمسي واي فاي', 300, 220, 'ملحقات الطاقة', '📶', 'قطعة'],
+    ['مصباح شمسي جداري', 79, 55, 'ملحقات الطاقة', '💡', 'قطعة'],
+    ['كشاف شمسي 200 واط', 245, 180, 'ملحقات الطاقة', '💡', 'قطعة']
+  ];
+  const demoProductsWithIds = demoProducts.map(([name, price, cost, category, emoji, unit], index) => {
+    const variants = index === 13 ? [{ name: 'أحمر', barcode: '6290000000014-R', stock: 20 }, { name: 'أسود', barcode: '6290000000014-B', stock: 18 }] : [];
     return {
       id: `demo-product-${index + 1}-${crypto.randomUUID().slice(0, 5)}`, name,
-      category: categories[index % categories.length], barcode: `629${String(index + 1).padStart(10, '0')}`,
-      priceBaseMinor: Math.round((250 + index * 75) * 100 / 163.3), purchaseBaseMinor: Math.round((170 + index * 50) * 100 / 163.3),
-      profitPercent: Math.round(((250 + index * 75) / (170 + index * 50) - 1) * 10000) / 100,
+      category: category || categories[index % categories.length], barcode: `629${String(index + 1).padStart(10, '0')}`,
+      priceBaseMinor: Math.round(price * 100), purchaseBaseMinor: Math.round(cost * 100),
+      profitPercent: Math.round((price / cost - 1) * 10000) / 100,
       stock: variants.length ? variants.reduce((sum, variant) => sum + variant.stock, 0) : 80 + (index % 8) * 12,
-      minStock: 8 + index % 5, unit: 'قطعة', emoji: emoji[index % emoji.length], variants
+      minStock: 8 + index % 5, unit, emoji, variants
     };
   });
-  for (const product of demoProducts) await put('products', product);
-  let rates = settings.currencies.find(item => item.code === 'USD')?.rate || 600;
+  for (const product of demoProductsWithIds) await put('products', product);
+  let rates = settings.currencies.find(item => item.code === 'USD')?.rate || 3.6725;
   for (let dayOffset = 59; dayOffset >= 0; dayOffset--) {
     const date = new Date();
     date.setDate(date.getDate() - dayOffset);
     date.setHours(12, 0, 0, 0);
     if (dayOffset % 10 === 0) {
       const old = rates;
-      rates = Math.round((rates + (Math.random() * .18 - .08)) * 10000) / 10000;
+      rates = Math.round((rates + (Math.random() * .02 - .01)) * 10000) / 10000;
       await put('fxHistory', { id: crypto.randomUUID(), code: 'USD', oldRate: old, newRate: rates, at: date.toISOString(), user: 'admin' });
     }
     const count = 1 + (dayOffset % 3 === 0 ? 1 : 0);
     for (let n = 0; n < count; n++) {
-      const selectedProducts = [demoProducts[(dayOffset * 3 + n * 5) % demoProducts.length], demoProducts[(dayOffset * 7 + n * 2 + 9) % demoProducts.length]];
+      const selectedProducts = [demoProductsWithIds[(dayOffset * 3 + n * 5) % demoProductsWithIds.length], demoProductsWithIds[(dayOffset * 7 + n * 2 + 9) % demoProductsWithIds.length]];
       const invoiceCurrency = settings.currencies[(dayOffset + n) % settings.currencies.length];
       const snapshotRate = invoiceCurrency.code === 'USD' ? rates : invoiceCurrency.rate;
       const lineItems = selectedProducts.map(product => {
@@ -1104,11 +1134,11 @@ async function seedDemo() {
       await put('cashTransactions', { id: crypto.randomUUID(), expenseId: expense.id, createdAt: date.toISOString(), currency: expenseCurrency.code, amountMinor: -amountMinor, amountBaseMinor: -expenseBaseMinor, method: 'cash', user: 'admin', type: 'expense', rate: expenseCurrency.rate });
     }
   }
-  for (const product of demoProducts) await put('products', product);
-  await recordAudit(getState().user, 'تحميل بيانات تجريبية', '30 منتجاً و60 يوماً من المبيعات');
+  for (const product of demoProductsWithIds) await put('products', product);
+  await recordAudit(getState().user, 'تحميل بيانات تجريبية', '30 منتج طاقة شمسية و60 يوماً من المبيعات');
   await refreshProducts();
   await render();
-  toast('تم تحميل 30 منتجاً وبيانات مبيعات تجريبية لآخر 60 يوماً.');
+  toast('تم تحميل 30 منتج طاقة شمسية وبيانات مبيعات تجريبية لآخر 60 يوماً.');
 }
 function handleModalClick(event) {
   const action = event.target.closest('[data-modal-action]');
